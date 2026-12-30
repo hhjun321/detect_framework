@@ -1,0 +1,48 @@
+{
+  "env": {
+    "PONYTAIL_SUBAGENT_MATCHER": "^implementer$"
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "attention-span@attention-span": true,
+    "mattpocock-skills@mattpocock": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bash .harness/scripts/gate.sh *)",
+      "Read(.harness/ledger.jsonl)",
+      "Bash(bash .harness/herdr/spawn.sh *)",
+      "Bash(hc ls*)",
+      "Bash(hc get *)",
+      "Bash(hc read *)",
+      "Bash(hc wait *)",
+      "Bash(hc send *)",
+      "Edit(work/*/handoff/**)"
+    ],
+    "deny": [
+      "Read(~/_netrc)",
+      "Read(~/.ssh/**)",
+      "Read(../**)",
+      "Edit(../**)",
+      "Edit(.harness/**)",
+      "Edit(.claude/**)",
+      "Edit(CLAUDE.md)",
+      "Bash(*approve.sh*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git commit --no-verify:*)",
+      "Bash(git tag:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.harness/hooks/guard.sh\"" }
+        ]
+      }
+    ]
+  },
+  "model": "opus"
+}

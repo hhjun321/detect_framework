@@ -1,0 +1,15 @@
+{
+  "task": "<작업 ID>",
+  "delegation": "<위임ID>",
+  "role": "<역할>",
+  "status": "pending",
+  "session": "<작업>-<위임ID>",
+  "started_at": null,
+  "finished_at": null,
+  "retry_count": 0,
+  "changed_files": [],
+  "commits": [],
+  "verification": { "passed": null, "commands": [] },
+  "summary": "",
+  "error": null
+}

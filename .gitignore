@@ -1,0 +1,4 @@
+.worktrees/
+evidence/*/logs/
+setup-project-harness.zip
+work/refs/
